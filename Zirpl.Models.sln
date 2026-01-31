@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zirpl.Models", "Zirpl.Model
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ziprl.Service", "Ziprl.Service\Ziprl.Service.csproj", "{1C54CCBA-3F36-4196-914F-0DBEF0D7A94D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zirpl.WebApi", "Zirpl.WebApi\Zirpl.WebApi.csproj", "{5F288A87-4B4A-4D0B-96EB-1DAA3945168C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{1C54CCBA-3F36-4196-914F-0DBEF0D7A94D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1C54CCBA-3F36-4196-914F-0DBEF0D7A94D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1C54CCBA-3F36-4196-914F-0DBEF0D7A94D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5F288A87-4B4A-4D0B-96EB-1DAA3945168C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F288A87-4B4A-4D0B-96EB-1DAA3945168C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F288A87-4B4A-4D0B-96EB-1DAA3945168C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F288A87-4B4A-4D0B-96EB-1DAA3945168C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

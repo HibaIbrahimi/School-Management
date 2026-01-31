@@ -1,0 +1,6 @@
+@Zirpl.WebApi_HostAddress = http://localhost:5197
+
+GET {{Zirpl.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
