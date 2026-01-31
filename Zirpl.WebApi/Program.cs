@@ -1,11 +1,15 @@
 
+using AutoMapper;
+using FluentValidation.AspNetCore;
 using Ziprl.Service.Courses;
 using Zirpl.Services.Courses;
+using Zirpl.WebApi.Models;
 
 namespace Zirpl.WebApi
 {
     public class Program
     {
+        [Obsolete]
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
@@ -15,7 +19,16 @@ namespace Zirpl.WebApi
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.AddScoped<ICourseService, CourseService>();
-            builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+            //builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+
+            builder.Services.AddAutoMapper(typeof(MappingProfile));
+
+
+            builder.Services.AddMvc().AddFluentValidation(fv =>
+            {
+                fv.DisableDataAnnotationsValidation = true;
+                fv.RegisterValidatorsFromAssemblies(AppDomain.CurrentDomain.GetAssemblies());
+            });
 
             var app = builder.Build();
 
