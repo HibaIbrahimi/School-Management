@@ -18,7 +18,7 @@ namespace Ziprl.Service.Courses
         void DeleteCourse(int id);
         Course? GetCourse(int id);
         void UpdateCourse(Course contact);
-        Course[] GetCourseList(int skip, int take);
+        Course[] GetCourseList(int skip, int take, string search);
 
         //Students
 

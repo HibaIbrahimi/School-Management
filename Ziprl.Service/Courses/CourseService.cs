@@ -59,9 +59,15 @@ namespace Zirpl.Services.Courses
             courseToUpdate.Professor.LastName = course.Professor.LastName;
         }
 
-        public Course[] GetCourseList(int skip, int take)
+        public Course?[] GetCourseList(int skip, int take, string? search)
         {
-            return Courses.OrderBy(o => o.Id).Skip(skip).Take(take).ToArray();
+            return Courses.OrderBy(o => o.Id)
+                .Where(o => string.IsNullOrWhiteSpace(search)
+                || (o.Name.Contains(search, StringComparison.InvariantCultureIgnoreCase)
+                    || o.Department.Contains(search, StringComparison.CurrentCultureIgnoreCase)
+                    || o.Professor.FirstName.Contains(search, StringComparison.InvariantCultureIgnoreCase)
+                    || o.Professor.LastName.Contains(search, StringComparison.InvariantCultureIgnoreCase)))
+                .Skip(skip).Take(take).ToArray();
         }
 
         public bool DoesStudentExistInCourse(int courseId, int studentId)

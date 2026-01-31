@@ -1,4 +1,7 @@
 
+using Ziprl.Service.Courses;
+using Zirpl.Services.Courses;
+
 namespace Zirpl.WebApi
 {
     public class Program
@@ -11,6 +14,8 @@ namespace Zirpl.WebApi
 
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+            builder.Services.AddScoped<ICourseService, CourseService>();
+            builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
             var app = builder.Build();
 

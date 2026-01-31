@@ -1,0 +1,28 @@
+﻿using AutoMapper;
+using Zirpl.Models.Courses;
+using Zirpl.WebApi.Models.Courses;
+
+namespace Zirpl.WebApi.Models
+{
+    public class MappingProfile : Profile
+    {
+        public MappingProfile()
+        {
+            CreateMap<Course, CourseDto>()
+                .ForMember(d => d.ProfessorName, options => options
+                    .MapFrom(s => s.Professor == null ? null : $"{s.Professor.FirstName} {s.Professor.LastName}"));
+
+            CreateMap<AddCourseRequest, Course>()
+                .AfterMap(AfterMap);
+        }
+
+        private void AfterMap(AddCourseRequest source, Course destination)
+        {
+            destination.Professor = new Professor
+            {
+                FirstName = source.ProfessorFirstName,
+                LastName = source.ProfessorLastName
+            };
+        }
+    }
+}
